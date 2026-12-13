@@ -1,4 +1,5 @@
 const form = document.querySelector("#lead-form");
+const body = document.querySelector(".form-body");
 const status = document.querySelector("#form-status");
 const submit = document.querySelector("#submit");
 
@@ -9,18 +10,10 @@ form.addEventListener("submit", async (event) => {
 
   const data = new FormData(form);
   const payload = {
-    company: data.get("company"),
     name: data.get("name"),
     phone: data.get("phone"),
-    contact: data.get("contact"),
-    objectType: data.get("objectType"),
-    address: data.get("address"),
-    headcount: data.get("headcount"),
-    schedule: data.get("schedule"),
-    start: data.get("start"),
     comment: data.get("comment"),
     website: data.get("website"),
-    roles: data.getAll("roles"),
   };
 
   submit.disabled = true;
@@ -39,14 +32,14 @@ form.addEventListener("submit", async (event) => {
     }
 
     form.reset();
-    form.hidden = true;
+    body.hidden = true;
     status.className = "form-status ok";
-    status.textContent = "Заявка ушла. Свяжемся с вами и подготовим предложение.";
+    status.textContent = "Заявка ушла. Перезвоним и уточним задачу.";
   } catch (error) {
     status.className = "form-status err";
     status.textContent = error.message || "Не удалось отправить заявку.";
   } finally {
     submit.disabled = false;
-    submit.textContent = "Оставить заявку";
+    submit.textContent = "Жду звонка";
   }
 });

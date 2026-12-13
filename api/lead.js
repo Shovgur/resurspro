@@ -1,13 +1,6 @@
 const LIMITS = {
-  company: 160,
   name: 120,
   phone: 40,
-  contact: 160,
-  objectType: 80,
-  address: 240,
-  headcount: 80,
-  schedule: 80,
-  start: 80,
   comment: 1000,
 };
 
@@ -53,21 +46,16 @@ export default async function handler(req, res) {
     return res.status(200).json({ ok: true });
   }
 
-  const company = clip(body.company, LIMITS.company);
   const name = clip(body.name, LIMITS.name);
   const phone = clip(body.phone, LIMITS.phone);
   const digits = phone.replace(/\D/g, "");
 
-  if (company.length < 2 || name.length < 2 || digits.length < 10) {
+  if (name.length < 2 || digits.length < 10) {
     return res.status(400).json({
       ok: false,
-      error: "Укажите компанию, имя и телефон.",
+      error: "Укажите имя и телефон.",
     });
   }
-
-  const roles = Array.isArray(body.roles)
-    ? body.roles.map((role) => clip(role, 60)).filter(Boolean).slice(0, 12)
-    : [];
 
   const token = process.env.TELEGRAM_BOT_TOKEN;
   const chatId = process.env.TELEGRAM_CHAT_ID;
@@ -81,16 +69,8 @@ export default async function handler(req, res) {
   const text = [
     "<b>Новая заявка — нужны рабочие</b>",
     "",
-    line("Компания", company),
     line("Имя", name),
     line("Телефон", phone),
-    line("Связь", clip(body.contact, LIMITS.contact)),
-    line("Объект", clip(body.objectType, LIMITS.objectType)),
-    line("Адрес", clip(body.address, LIMITS.address)),
-    line("Сколько человек", clip(body.headcount, LIMITS.headcount)),
-    line("Кто нужен", roles.join(", ")),
-    line("График", clip(body.schedule, LIMITS.schedule)),
-    line("Когда выйти", clip(body.start, LIMITS.start)),
     line("Комментарий", clip(body.comment, LIMITS.comment)),
   ]
     .filter(Boolean)

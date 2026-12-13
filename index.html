@@ -6,7 +6,7 @@
     <title>РесурсПРО — рабочий персонал для предприятий</title>
     <meta
       name="description"
-      content="Грузчики, разнорабочие, комплектовщики, упаковщики и сортировщики для складов, производств и логистики. Оставьте заявку — подготовим предложение."
+      content="Грузчики, разнорабочие, комплектовщики, упаковщики и сортировщики для складов, производств и логистики. Оставьте имя и телефон — перезвоним."
     />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -29,33 +29,43 @@
     </header>
 
     <main id="top">
-      <section class="hero">
+      <section class="hero" id="zayavka">
         <div class="hero-copy">
-          <p class="eyebrow">Подбор рабочего персонала</p>
-          <h1>Люди на склад, линию и смену — без долгого поиска</h1>
+          <p class="eyebrow">Нужны рабочие</p>
+          <h1>Оставьте номер — перезвоним и разберём задачу</h1>
           <p class="lead">
-            Грузчики, разнорабочие, комплектовщики, упаковщики и сортировщики.
-            Закрываем объекты от небольшой бригады до крупных смен.
+            Грузчики, разнорабочие, комплектовщики, упаковщики и сортировщики
+            для складов, производств и логистики. Адрес, график и количество уточним по телефону.
           </p>
-          <div class="hero-actions">
-            <a class="button" href="#zayavka">Оставить заявку</a>
-            <a class="button button-ghost" href="#personal">Кого выводим</a>
-          </div>
           <ul class="facts">
             <li>От 10 человек</li>
             <li>Срочно или в плановом режиме</li>
             <li>Смена, вахта или постоянный состав</li>
           </ul>
         </div>
-        <aside class="hero-card">
-          <p class="hero-card-kicker">Что нужно для расчёта</p>
-          <ol>
-            <li>Кто нужен и сколько человек</li>
-            <li>Адрес объекта и график смены</li>
-            <li>Когда выходить и на какой срок</li>
-          </ol>
-          <p>По этим данным подготовим предложение по количеству людей и стоимости.</p>
-        </aside>
+        <form id="lead-form" class="form">
+          <div class="form-body">
+            <p class="hero-card-kicker">Заявка на персонал</p>
+            <div class="fields fields-stack">
+              <label>
+                Имя
+                <input name="name" required maxlength="120" autocomplete="name" placeholder="Иван" />
+              </label>
+              <label>
+                Телефон
+                <input name="phone" required maxlength="40" inputmode="tel" autocomplete="tel" placeholder="+7 900 000-00-00" />
+              </label>
+              <label>
+                Комментарий
+                <textarea name="comment" maxlength="1000" rows="3" placeholder="Кто нужен, сколько человек, город"></textarea>
+              </label>
+            </div>
+            <input class="hp" tabindex="-1" autocomplete="off" name="website" aria-hidden="true" />
+            <button id="submit" class="button" type="submit">Жду звонка</button>
+            <p class="fine">Имя и телефон обязательны. Остальное можно написать в комментарии или сказать по телефону.</p>
+          </div>
+          <p id="form-status" class="form-status" role="status"></p>
+        </form>
       </section>
 
       <section id="personal" class="section">
@@ -86,7 +96,7 @@
       <section id="objects" class="section section-tight">
         <div class="section-head">
           <h2>Где нужен персонал</h2>
-          <p>Напишите тип объекта в заявке — оценим, сможем ли закрыть задачу.</p>
+          <p>Город и тип объекта можно написать в комментарии или сказать по телефону.</p>
         </div>
         <ul class="tags">
           <li>Склад</li>
@@ -104,7 +114,7 @@
         <div class="conditions">
           <div>
             <h2>Условия, которые закладываем в предложение</h2>
-            <p>График, длина смены, питание, проживание и спецодежда влияют на состав и стоимость. Это лучше указать сразу.</p>
+            <p>График, длина смены, питание, проживание и спецодежда влияют на состав и стоимость. Это уточним по телефону.</p>
           </div>
           <ul>
             <li>Графики 5/2, 6/1, 2/2, вахта или свой режим</li>
@@ -123,7 +133,7 @@
           <li>
             <span>01</span>
             <h3>Заявка</h3>
-            <p>Пишете компанию, телефон и кого нужно вывести.</p>
+            <p>Оставляете имя, телефон и пару слов, кто нужен.</p>
           </li>
           <li>
             <span>02</span>
@@ -138,116 +148,6 @@
         </ol>
       </section>
 
-      <section id="zayavka" class="section">
-        <div class="form-layout">
-          <div>
-            <p class="eyebrow">Нужны рабочие</p>
-            <h2>Оставьте заявку</h2>
-            <p class="lead">
-              Коротко опишите объект. Мы посмотрим задачу и вернёмся с предложением по людям и стоимости.
-            </p>
-          </div>
-
-          <div>
-          <form id="lead-form" class="form">
-            <div class="fields">
-              <label>
-                Компания
-                <input name="company" required maxlength="160" autocomplete="organization" placeholder="ООО «Склад»" />
-              </label>
-              <label>
-                Ваше имя
-                <input name="name" required maxlength="120" autocomplete="name" placeholder="Иван Петров" />
-              </label>
-              <label>
-                Телефон
-                <input name="phone" required maxlength="40" inputmode="tel" autocomplete="tel" placeholder="+7 900 000-00-00" />
-              </label>
-              <label>
-                Telegram или почта
-                <input name="contact" maxlength="160" placeholder="Если удобнее не звонить" />
-              </label>
-              <label>
-                Тип объекта
-                <select name="objectType">
-                  <option value="">Не выбрано</option>
-                  <option>Склад</option>
-                  <option>Производство</option>
-                  <option>Логистический комплекс</option>
-                  <option>Распределительный центр</option>
-                  <option>Фулфилмент-центр</option>
-                  <option>Торговый объект</option>
-                  <option>Клининг</option>
-                  <option>Уборка территории</option>
-                  <option>Другое</option>
-                </select>
-              </label>
-              <label>
-                Сколько человек
-                <select name="headcount">
-                  <option value="">Не выбрано</option>
-                  <option>10–20</option>
-                  <option>20–50</option>
-                  <option>50–100</option>
-                  <option>100–200</option>
-                  <option>Более 200</option>
-                </select>
-              </label>
-              <label class="wide">
-                Город и адрес объекта
-                <input name="address" maxlength="240" placeholder="Город, район, улица" />
-              </label>
-              <fieldset class="wide">
-                <legend>Кто нужен</legend>
-                <div class="chips">
-                  <label><input type="checkbox" name="roles" value="Грузчики" /> Грузчики</label>
-                  <label><input type="checkbox" name="roles" value="Разнорабочие" /> Разнорабочие</label>
-                  <label><input type="checkbox" name="roles" value="Комплектовщики" /> Комплектовщики</label>
-                  <label><input type="checkbox" name="roles" value="Упаковщики" /> Упаковщики</label>
-                  <label><input type="checkbox" name="roles" value="Сортировщики" /> Сортировщики</label>
-                  <label><input type="checkbox" name="roles" value="Фасовщики" /> Фасовщики</label>
-                  <label><input type="checkbox" name="roles" value="Стикеровщики" /> Стикеровщики</label>
-                  <label><input type="checkbox" name="roles" value="Рабочие линии" /> Рабочие линии</label>
-                  <label><input type="checkbox" name="roles" value="Приёмщики" /> Приёмщики</label>
-                  <label><input type="checkbox" name="roles" value="Уборщики помещений" /> Уборщики помещений</label>
-                  <label><input type="checkbox" name="roles" value="Уборщики территорий" /> Уборщики территорий</label>
-                </div>
-              </fieldset>
-              <label>
-                График
-                <select name="schedule">
-                  <option value="">Не выбрано</option>
-                  <option>5/2</option>
-                  <option>6/1</option>
-                  <option>2/2</option>
-                  <option>Вахта</option>
-                  <option>Посменный</option>
-                  <option>Свой график</option>
-                </select>
-              </label>
-              <label>
-                Когда приступить
-                <select name="start">
-                  <option value="">Не выбрано</option>
-                  <option>Срочно, в течение 24 часов</option>
-                  <option>В течение 2–3 дней</option>
-                  <option>В течение недели</option>
-                  <option>В течение месяца</option>
-                </select>
-              </label>
-              <label class="wide">
-                Комментарий
-                <textarea name="comment" maxlength="1000" rows="4" placeholder="Смена, срок, питание, проживание, требования к людям"></textarea>
-              </label>
-            </div>
-            <input class="hp" tabindex="-1" autocomplete="off" name="website" aria-hidden="true" />
-            <button id="submit" class="button" type="submit">Оставить заявку</button>
-            <p class="fine">Заявка нужна только чтобы подготовить предложение. Телефон и название компании обязательны.</p>
-          </form>
-          <p id="form-status" class="form-status" role="status"></p>
-          </div>
-        </div>
-      </section>
     </main>
 
     <footer class="footer">
