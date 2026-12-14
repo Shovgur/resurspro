@@ -82,6 +82,16 @@ a { color: inherit; }
 
 .phone-big:hover { color: var(--accent); }
 
+.tg-link {
+  display: block;
+  margin: 0 0 4px;
+  color: var(--green);
+  font-weight: 800;
+  text-decoration: none;
+}
+
+.tg-link:hover { color: var(--accent); }
+
 .button {
   display: inline-flex;
   align-items: center;
