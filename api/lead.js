@@ -58,8 +58,10 @@ export default async function handler(req, res) {
   }
 
   const token = process.env.TELEGRAM_BOT_TOKEN;
-  const chatId = process.env.TELEGRAM_CHAT_ID;
-  if (!token || !chatId) {
+  const chatIds = String(process.env.TELEGRAM_CHAT_ID ?? "")
+    .split(/[,\s;]+/)
+    .filter(Boolean);
+  if (!token || chatIds.length === 0) {
     return res.status(503).json({
       ok: false,
       error: "Отправка заявок ещё не настроена.",
@@ -76,17 +78,29 @@ export default async function handler(req, res) {
     .filter(Boolean)
     .join("\n");
 
-  const response = await fetch(`https://api.telegram.org/bot${token}/sendMessage`, {
-    method: "POST",
-    headers: { "Content-Type": "application/json" },
-    body: JSON.stringify({
-      chat_id: chatId,
-      text,
-      parse_mode: "HTML",
-    }),
+  const results = await Promise.allSettled(
+    chatIds.map((chatId) =>
+      fetch(`https://api.telegram.org/bot${token}/sendMessage`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          chat_id: chatId,
+          text,
+          parse_mode: "HTML",
+        }),
+      }).then((response) => {
+        if (!response.ok) throw new Error(`Telegram ${response.status}`);
+      }),
+    ),
+  );
+
+  results.forEach((result, index) => {
+    if (result.status === "rejected") {
+      console.error(`Telegram send failed for chat ${chatIds[index]}:`, result.reason);
+    }
   });
 
-  if (!response.ok) {
+  if (!results.some((result) => result.status === "fulfilled")) {
     return res.status(502).json({
       ok: false,
       error: "Не удалось отправить заявку. Попробуйте ещё раз.",
