@@ -1,0 +1,9 @@
+RewriteEngine On
+
+# Форма отправляет заявку на /api/lead, на хостинге её принимает PHP
+RewriteRule ^api/lead/?$ api/lead.php [L]
+
+# Закрыть доступ к настройкам с токеном
+<Files "config.php">
+  Require all denied
+</Files>
